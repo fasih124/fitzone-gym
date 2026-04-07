@@ -19,7 +19,23 @@ require("./models/Business");
 require("./models/Service");
 
 // Middleware
-app.use(cors({ origin: process.env.CLIENT_URL }));
+// app.use(cors({ origin: process.env.CLIENT_URL }));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      const allowed = [process.env.CLIENT_URL, "http://localhost:3000"];
+      if (
+        !origin ||
+        allowed.some((o) => o && origin.startsWith(o.replace(/\/$/, "")))
+      ) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  }),
+);
 app.use(express.json());
 
 // Routes
@@ -55,4 +71,18 @@ app.listen(PORT, () => {
   // Start cron job AFTER server is listening
   // This ensures DB is connected before job runs
   startReminderJob();
+  if (process.env.NODE_ENV === "production") {
+    const RENDER_URL = process.env.RENDER_URL;
+    setInterval(
+      async () => {
+        try {
+          await fetch(`${RENDER_URL}/api/health`);
+          console.log("[Keep-alive] Pinged server");
+        } catch (err) {
+          console.error("[Keep-alive] Ping failed:", err.message);
+        }
+      },
+      10 * 60 * 1000,
+    ); // every 10 minutes
+  }
 });
