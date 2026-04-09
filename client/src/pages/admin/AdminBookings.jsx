@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
+import { Menu } from "lucide-react";
 import {
   LayoutDashboard,
   BookOpen,
@@ -36,7 +37,7 @@ import { getStaff } from "../../api/staff.api";
 import { formatTime, formatCurrency } from "../../utils/formatters";
 
 // ── Reuse AdminSidebar ─────────────────────────────────────────────
-function AdminSidebar({ onLogout }) {
+function AdminSidebar({ onLogout, open, setOpen }) {
   const path = window.location.pathname;
   const navItems = [
     { icon: LayoutDashboard, label: "Dashboard", to: "/admin/dashboard" },
@@ -48,7 +49,14 @@ function AdminSidebar({ onLogout }) {
   ];
 
   return (
-    <aside className="w-56 min-h-screen bg-white border-r border-[#E0E0E0] flex flex-col fixed left-0 top-0 z-40">
+    <aside
+      className={`
+    fixed top-0 left-0 z-50 h-full w-56 bg-white border-r border-[#E0E0E0] flex flex-col
+    transform transition-transform duration-300
+    ${open ? "translate-x-0" : "-translate-x-full"}
+    lg:translate-x-0
+  `}
+    >
       {/* Logo */}
       <div className="px-4 pt-5 pb-4 border-b border-[#F0F0F0] flex items-center gap-2.5">
         <div className="w-9 h-9 bg-[#1565C0] rounded-[8px] flex items-center justify-center flex-shrink-0">
@@ -384,6 +392,7 @@ function RowMenu({ apptId }) {
 
 // ── Main Page ──────────────────────────────────────────────────────
 export default function AdminBookings() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -457,11 +466,26 @@ export default function AdminBookings() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] flex">
-      <AdminSidebar onLogout={handleLogout} />
-
-      <div className="flex-1 ml-56 flex flex-col min-h-screen">
+      <AdminSidebar
+        onLogout={handleLogout}
+        open={sidebarOpen}
+        setOpen={setSidebarOpen}
+      />
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 bg-black/30 z-40 lg:hidden"
+        />
+      )}
+      <div className="flex-1 lg:ml-56 flex flex-col min-h-screen">
         {/* Header */}
         <header className="bg-white border-b border-[#E0E0E0] px-6 py-3 flex items-center gap-4 sticky top-0 z-30">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded hover:bg-[#F5F5F5]"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#BDBDBD]" />
             <input
@@ -491,9 +515,9 @@ export default function AdminBookings() {
           </div>
         </header>
 
-        <div className="flex-1 p-6 pb-32 space-y-5">
+        <div className="flex-1 p-4 sm:p-6 pb-32 space-y-5">
           {/* Page heading */}
-          <div className="flex items-start justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 className="text-3xl font-black text-[#212121]">
                 Appointments
@@ -523,7 +547,7 @@ export default function AdminBookings() {
 
           {/* Filters */}
           <div className="bg-white rounded-[8px] border border-[#E0E0E0] px-5 py-4">
-            <div className="flex items-end gap-4 flex-wrap">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Status */}
               <div>
                 <label className="block text-[10px] font-bold tracking-widest text-[#757575] uppercase mb-1.5">
@@ -619,7 +643,7 @@ export default function AdminBookings() {
                     ].map((h) => (
                       <th
                         key={h}
-                        className="text-left px-4 py-3 text-[10px] font-black tracking-widest text-[#9E9E9E] uppercase whitespace-nowrap"
+                        className="text-left px-3 sm:px-4 py-3 text-[10px] font-black tracking-widest text-[#9E9E9E] uppercase whitespace-nowrap"
                       >
                         {h}
                       </th>
@@ -797,7 +821,7 @@ export default function AdminBookings() {
         </div>
 
         {/* ── Bottom Stats Bar ── */}
-        <div className="fixed bottom-0 left-56 right-0 bg-white border-t border-[#E0E0E0] px-6 py-3 grid grid-cols-4 gap-4 z-20">
+        <div className="fixed bottom-0 left-0 lg:left-56 right-0 bg-white border-t border-[#E0E0E0] px-4 sm:px-6 py-3 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 z-20">
           {[
             {
               label: "Total Today",
@@ -838,7 +862,9 @@ export default function AdminBookings() {
                   {label}
                 </p>
                 <div className="flex items-baseline gap-2">
-                  <p className="text-xl font-black text-[#212121]">{value}</p>
+                  <p className="text-lg font-black sm:text-xl text-[#212121]">
+                    {value}
+                  </p>
                   <span
                     className="text-xs font-bold"
                     style={{ color: subColor }}

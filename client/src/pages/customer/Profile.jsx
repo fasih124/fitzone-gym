@@ -88,44 +88,12 @@ export default function Profile() {
     <PageWrapper>
       {" "}
       <div className="min-h-screen bg-[#F5F5F5] flex flex-col">
-        {/* Navbar */}
-        {/* <nav className="h-14 bg-white border-b border-[#E0E0E0] flex items-center px-6 md:px-10 sticky top-0 z-50">
-        <Link
-          to="/"
-          className="text-xl font-black italic text-[#1565C0] tracking-tight mr-auto"
-        >
-          FitZone Gym
-        </Link>
-        <div className="hidden md:flex items-center gap-8 text-sm text-[#616161] font-medium mr-8">
-          {["Classes", "Memberships", "Locations", "Schedule"].map((item) => (
-            <span
-              key={item}
-              className="hover:text-[#212121] cursor-pointer transition"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-        <div className="flex items-center gap-3">
-          <Link
-            to="/dashboard"
-            className="text-sm font-medium text-[#616161] hover:text-[#1565C0] transition"
-          >
-            Dashboard
-          </Link>
-          <Link
-            to="/my-appointments"
-            className="text-sm font-medium text-[#616161] hover:text-[#1565C0] transition"
-          >
-            My Bookings
-          </Link>
-        </div>
-      </nav> */}
-
-        <div className="max-w-2xl mx-auto w-full px-4 md:px-8 py-8 space-y-5">
+        <div className="max-w-2xl mx-auto w-full px-3 sm:px-4 md:px-8 py-6 sm:py-8 space-y-5">
           {/* Heading */}
           <div>
-            <h1 className="text-3xl font-black text-[#212121]">My Profile</h1>
+            <h1 className="text-2xl sm:text-3xl font-black text-[#212121]">
+              My Profile
+            </h1>
             <p className="text-sm text-[#757575] mt-1">
               Manage your personal information and account security.
             </p>
@@ -135,7 +103,7 @@ export default function Profile() {
           <div className="bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6">
             {/* Avatar + badge */}
             <div className="flex flex-col items-center mb-6">
-              <div className="w-24 h-24 bg-[#F0F0F0] rounded-[12px] flex items-center justify-center mb-3 border border-[#E0E0E0]">
+              <div className="  w-20 h-20 sm:w-24 sm:h-24 bg-[#F0F0F0] rounded-[12px] flex items-center justify-center mb-3 border border-[#E0E0E0]">
                 {user?.avatar ? (
                   <img
                     src={user.avatar}
@@ -196,7 +164,7 @@ export default function Profile() {
               <button
                 type="submit"
                 disabled={savingProfile || !profileDirty}
-                className="w-full h-11 bg-[#1565C0] hover:bg-[#1152a3] disabled:opacity-50 text-white text-sm font-bold rounded-[6px] transition mt-2"
+                className="w-full sm:w-auto h-10 px-6 bg-[#1565C0] hover:bg-[#1152a3] disabled:opacity-50 text-white text-sm font-bold rounded-[6px] transition mt-2"
               >
                 {savingProfile ? "Saving..." : "Save Changes"}
               </button>
@@ -204,7 +172,7 @@ export default function Profile() {
           </div>
 
           {/* ── Card 2: Security & Privacy ── */}
-          <div className="bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6">
+          <div className="bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-4 sm:p-6">
             {/* Header */}
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-[#E3F2FD] rounded-[8px] flex items-center justify-center flex-shrink-0">
@@ -237,7 +205,7 @@ export default function Profile() {
               </div>
 
               {/* New + Confirm side by side */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <FieldLabel>New Password</FieldLabel>
                   <TextInput
@@ -270,7 +238,7 @@ export default function Profile() {
           </div>
 
           {/* ── Card 3: Danger Zone ── */}
-          <div className="bg-[#FFF5F5] border border-[#FFCDD2] rounded-[8px] px-5 py-4 flex items-center justify-between">
+          <div className="bg-[#FFF5F5] border border-[#FFCDD2] rounded-[8px] px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <p className="text-sm font-black text-[#C62828]">
                 Deactivate Account
@@ -285,7 +253,7 @@ export default function Profile() {
                   "Please contact support to deactivate your account.",
                 )
               }
-              className="text-[10px] font-black tracking-widest text-[#C62828] hover:text-[#B71C1C] uppercase transition"
+              className="text-[10px]  sm:text-xs font-black tracking-widest text-[#C62828] hover:text-[#B71C1C] uppercase transition"
             >
               Manage
             </button>

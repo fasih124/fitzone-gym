@@ -32,7 +32,7 @@ import { getCustomers, getCustomerById } from "../../api/admin.api";
 import { formatCurrency } from "../../utils/formatters";
 
 // ── Admin Sidebar ──────────────────────────────────────────────────
-function AdminSidebar({ onLogout }) {
+function AdminSidebar({ sidebarOpen, setSidebarOpen, onLogout }) {
   const path = window.location.pathname;
   const navItems = [
     { icon: LayoutDashboard, label: "Dashboard", to: "/admin/dashboard" },
@@ -44,67 +44,81 @@ function AdminSidebar({ onLogout }) {
   ];
 
   return (
-    <aside className="w-56 min-h-screen bg-white border-r border-[#E0E0E0] flex flex-col fixed left-0 top-0 z-40">
-      {/* Logo */}
-      <div className="px-4 pt-5 pb-4 border-b border-[#F0F0F0] flex items-center gap-2.5">
-        <div className="w-9 h-9 bg-[#1565C0] rounded-[8px] flex items-center justify-center flex-shrink-0">
-          <Zap className="w-5 h-5 text-white" />
+    <>
+      {/* Overlay (mobile) */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/40 z-40 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      <aside
+        className={`fixed top-0 left-0 z-50 h-full w-64 bg-white border-r border-[#E0E0E0] transform transition-transform duration-300
+    ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
+    md:translate-x-0 md:static md:w-56`}
+      >
+        {/* Logo */}
+        <div className="px-4 pt-5 pb-4 border-b border-[#F0F0F0] flex items-center gap-2.5">
+          <div className="w-9 h-9 bg-[#1565C0] rounded-[8px] flex items-center justify-center flex-shrink-0">
+            <Zap className="w-5 h-5 text-white" />
+          </div>
+          <div>
+            <p className="text-sm font-black text-[#212121] leading-none">
+              FitZone Admin
+            </p>
+            <p className="text-[9px] font-bold tracking-widest text-[#9E9E9E] uppercase mt-0.5">
+              Elite Management
+            </p>
+          </div>
         </div>
-        <div>
-          <p className="text-sm font-black text-[#212121] leading-none">
-            FitZone Admin
-          </p>
-          <p className="text-[9px] font-bold tracking-widest text-[#9E9E9E] uppercase mt-0.5">
-            Elite Management
-          </p>
+
+        {/* Nav */}
+        <nav className="flex-1 px-3 py-4 space-y-0.5">
+          {navItems.map(({ icon: Icon, label, to }) => {
+            const isActive = path === to;
+            return (
+              <Link
+                key={to}
+                to={to}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-[6px] text-sm font-semibold transition relative ${
+                  isActive
+                    ? "bg-[#E3F2FD] text-[#1565C0]"
+                    : "text-[#616161] hover:bg-[#F5F5F5] hover:text-[#212121]"
+                }`}
+              >
+                {isActive && (
+                  <span className="absolute left-0 top-1 bottom-1 w-0.5 bg-[#1565C0] rounded-r" />
+                )}
+                <Icon className="w-4 h-4 flex-shrink-0" />
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* New Booking */}
+        <div className="px-3 pb-4">
+          <Link
+            to="/admin/bookings"
+            className="w-full h-10 bg-[#1565C0] hover:bg-[#1152a3] text-white text-sm font-bold rounded-[6px] flex items-center justify-center gap-2 transition"
+          >
+            <Plus className="w-4 h-4" />
+            New Booking
+          </Link>
         </div>
-      </div>
 
-      {/* Nav */}
-      <nav className="flex-1 px-3 py-4 space-y-0.5">
-        {navItems.map(({ icon: Icon, label, to }) => {
-          const isActive = path === to;
-          return (
-            <Link
-              key={to}
-              to={to}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-[6px] text-sm font-semibold transition relative ${
-                isActive
-                  ? "bg-[#E3F2FD] text-[#1565C0]"
-                  : "text-[#616161] hover:bg-[#F5F5F5] hover:text-[#212121]"
-              }`}
-            >
-              {isActive && (
-                <span className="absolute left-0 top-1 bottom-1 w-0.5 bg-[#1565C0] rounded-r" />
-              )}
-              <Icon className="w-4 h-4 flex-shrink-0" />
-              {label}
-            </Link>
-          );
-        })}
-      </nav>
-
-      {/* New Booking */}
-      <div className="px-3 pb-4">
-        <Link
-          to="/admin/bookings"
-          className="w-full h-10 bg-[#1565C0] hover:bg-[#1152a3] text-white text-sm font-bold rounded-[6px] flex items-center justify-center gap-2 transition"
-        >
-          <Plus className="w-4 h-4" />
-          New Booking
-        </Link>
-      </div>
-
-      {/* Bottom */}
-      <div className="px-3 pb-5 border-t border-[#F0F0F0] pt-3 space-y-0.5">
-        <button
-          onClick={onLogout}
-          className="w-full flex items-center gap-3 px-3 py-2 rounded-[6px] text-sm text-[#616161] hover:bg-[#FFF5F5] hover:text-[#C62828] transition"
-        >
-          <LogOut className="w-4 h-4" /> Logout
-        </button>
-      </div>
-    </aside>
+        {/* Bottom */}
+        <div className="px-3 pb-5 border-t border-[#F0F0F0] pt-3 space-y-0.5">
+          <button
+            onClick={onLogout}
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-[6px] text-sm text-[#616161] hover:bg-[#FFF5F5] hover:text-[#C62828] transition"
+          >
+            <LogOut className="w-4 h-4" /> Logout
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }
 
@@ -235,8 +249,9 @@ function CustomerPanel({ customerId, onClose }) {
       <div className="fixed inset-0 bg-black/20 z-40" onClick={onClose} />
 
       {/* Panel */}
-      <div className="fixed right-0 top-0 bottom-0 w-96 bg-white border-l border-[#E0E0E0] z-50 flex flex-col shadow-[0_0_40px_rgba(0,0,0,0.12)] overflow-hidden">
+      <div className="fixed right-0 top-0 bottom-0   w-full sm:w-96  bg-white border-l border-[#E0E0E0] z-50 flex flex-col shadow-[0_0_40px_rgba(0,0,0,0.12)] overflow-hidden">
         {/* Panel header */}
+
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#F0F0F0]">
           <h3 className="text-base font-black text-[#212121]">
             Customer Profile
@@ -391,6 +406,7 @@ function CustomerPanel({ customerId, onClose }) {
 
 // ── Main Page ──────────────────────────────────────────────────────
 export default function AdminCustomers() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -424,13 +440,25 @@ export default function AdminCustomers() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] flex">
-      <AdminSidebar onLogout={handleLogout} />
-
-      <div className="flex-1 ml-56 flex flex-col min-h-screen">
+      <AdminSidebar
+        sidebarOpen={sidebarOpen}
+        setSidebarOpen={setSidebarOpen}
+        onLogout={handleLogout}
+      />
+      <div className="flex-1 md:ml-56  flex flex-col min-h-screen">
         {/* Header */}
-        <header className="bg-white border-b border-[#E0E0E0] px-6 py-3 flex items-center gap-4 sticky top-0 z-30">
+        <header className="bg-white border-b border-[#E0E0E0] px-6 py-3 flex flex-wrap gap-3 items-center  sticky top-0 z-30">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="md:hidden p-2 rounded hover:bg-gray-100"
+          >
+            ☰
+          </button>
+          {sidebarOpen && (
+            <div className="fixed inset-0 bg-black/40 z-40 md:hidden" />
+          )}
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#BDBDBD]" />
+            <Search className="absolute w-full md:max-w-md left-3 top-1/2 -translate-y-1/2   h-4 text-[#BDBDBD]" />
             <input
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
@@ -469,7 +497,7 @@ export default function AdminCustomers() {
                 across all zones.
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className=" items-center flex flex-col sm:flex-row gap-2">
               <button className="flex items-center gap-2 h-10 px-4 bg-white border border-[#E0E0E0] rounded-[6px] text-sm font-semibold text-[#424242] hover:bg-[#F5F5F5] transition">
                 <Download className="w-4 h-4" />
                 Export CSV
@@ -482,7 +510,7 @@ export default function AdminCustomers() {
           </div>
 
           {/* Stat cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               {
                 icon: Users,
@@ -563,7 +591,34 @@ export default function AdminCustomers() {
 
           {/* Table */}
           <div className="bg-white rounded-[8px] border border-[#E0E0E0] overflow-hidden">
-            <div className="overflow-x-auto">
+            {/* Mobile View */}
+            <div className="md:hidden space-y-3">
+              {customers.map((customer, i) => (
+                <div
+                  key={customer._id}
+                  className="bg-white p-4 rounded-lg border"
+                  onClick={() => setSelectedId(customer._id)}
+                >
+                  <div className="flex items-center gap-3">
+                    <Avatar name={customer.name} idx={i} />
+                    <div>
+                      <p className="font-bold">{customer.name}</p>
+                      <p className="text-xs text-gray-500">{customer.email}</p>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 flex justify-between text-sm">
+                    <span>Status</span>
+                    <StatusBadge
+                      isActive={customer.isActive !== false}
+                      isVerified={customer.isVerified}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-[#F0F0F0] bg-[#FAFAFA]">
@@ -679,7 +734,7 @@ export default function AdminCustomers() {
 
             {/* Pagination */}
             {pagination.total > 0 && (
-              <div className="flex items-center justify-between px-4 py-3 border-t border-[#F0F0F0] bg-[#FAFAFA]">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-t border-[#F0F0F0] bg-[#FAFAFA]">
                 <p className="text-sm text-[#757575]">
                   Showing{" "}
                   <span className="font-bold text-[#212121]">

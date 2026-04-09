@@ -69,14 +69,14 @@ export default function Register() {
 
   return (
     <div
-      className="min-h-screen flex flex-col items-center justify-center px-4 py-10 relative overflow-hidden"
+      className="min-h-screen flex flex-col items-center justify-center px-4 py-6 sm:py-10 relative overflow-hidden overflow-x-hidden"
       style={{
         background:
           "linear-gradient(135deg, #dbeafe 0%, #ffffff 40%, #ffffff 60%, #fce7f3 100%)",
       }}
     >
       {/* Card */}
-      <div className="w-full max-w-md bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] px-8 py-8">
+      <div className="   max-w-md w-full bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] px-4 sm:px-6 md:px-8 py-6 sm:py-8">
         {/* Logo */}
         <div className="text-center mb-2">
           <span className="text-2xl font-black italic text-[#1565C0] tracking-tight">
@@ -85,36 +85,36 @@ export default function Register() {
         </div>
 
         {/* Heading */}
-        <h1 className="text-2xl font-bold text-[#212121] text-center mt-3 mb-1">
+        <h1 className="text-2xl font-bold text-[#212121] text-center mt-2 sm:mt-3 mb-1">
           Create Account
         </h1>
-        <p className="text-sm text-[#757575] text-center mb-6">
+        <p className="text-sm text-[#757575] text-center  mb-5 sm:mb-6">
           Join the community of architectural athletes.
         </p>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
           noValidate
-          className="space-y-5"
+          className="space-y-4 sm:space-y-5"
         >
           {/* Role Selector */}
           <div>
             <label className="block text-[11px] font-bold tracking-widest text-[#757575] uppercase mb-2">
               Select Your Role
             </label>
-            <div className="grid grid-cols-2 gap-3">
+            <div className=" grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
               {/* Customer */}
               <button
                 type="button"
                 onClick={() => handleRoleSelect("customer")}
-                className={`flex flex-col items-center justify-center gap-2 py-4 px-3 rounded-[8px] border-2 transition cursor-pointer ${
+                className={`flex flex-col items-center justify-center gap-2 py-3 sm:py-4 px-2.5 sm:px-3 rounded-[8px] border-2 transition cursor-pointer active:scale-[0.98] ${
                   selectedRole === "customer"
                     ? "border-[#1565C0] bg-[#E3F2FD]"
                     : "border-[#E0E0E0] bg-[#FAFAFA] hover:border-[#BDBDBD]"
                 }`}
               >
                 <User
-                  className={`w-6 h-6 ${
+                  className={`w-5 h-5 sm:w-6 sm:h-6 ${
                     selectedRole === "customer"
                       ? "text-[#1565C0]"
                       : "text-[#9E9E9E]"
@@ -135,14 +135,14 @@ export default function Register() {
               <button
                 type="button"
                 onClick={() => handleRoleSelect("staff")}
-                className={`flex flex-col items-center justify-center gap-2 py-4 px-3 rounded-[8px] border-2 transition cursor-pointer ${
+                className={`flex flex-col items-center justify-center gap-2 py-3 sm:py-4 px-2.5 sm:px-3 rounded-[8px] border-2 transition cursor-pointer active:scale-[0.98] ${
                   selectedRole === "staff"
                     ? "border-[#1565C0] bg-[#E3F2FD]"
                     : "border-[#E0E0E0] bg-[#FAFAFA] hover:border-[#BDBDBD]"
                 }`}
               >
                 <BadgeCheck
-                  className={`w-6 h-6 ${
+                  className={`w-5 h-5 sm:w-6 sm:h-6 ${
                     selectedRole === "staff"
                       ? "text-[#1565C0]"
                       : "text-[#9E9E9E]"
@@ -171,7 +171,7 @@ export default function Register() {
               type="text"
               placeholder="Alex Johnson"
               autoComplete="name"
-              className={`w-full h-11 px-3 rounded-[4px] border text-sm text-[#212121] placeholder-[#BDBDBD] bg-white outline-none transition focus:border-[#1565C0] focus:ring-2 focus:ring-[#E3F2FD] ${
+              className={`w-full h-11 sm:h-11 px-3 rounded-[4px] border text-sm text-[#212121] placeholder-[#BDBDBD] bg-white outline-none transition focus:border-[#1565C0] focus:ring-2 focus:ring-[#E3F2FD] ${
                 errors.name ? "border-[#C62828]" : "border-[#E0E0E0]"
               }`}
             />
@@ -193,7 +193,7 @@ export default function Register() {
               type="email"
               placeholder="alex@example.com"
               autoComplete="email"
-              className={`w-full h-11 px-3 rounded-[4px] border text-sm text-[#212121] placeholder-[#BDBDBD] bg-white outline-none transition focus:border-[#1565C0] focus:ring-2 focus:ring-[#E3F2FD] ${
+              className={`w-full h-11 sm:h-11 px-3 rounded-[4px] border text-sm text-[#212121] placeholder-[#BDBDBD] bg-white outline-none transition focus:border-[#1565C0] focus:ring-2 focus:ring-[#E3F2FD] ${
                 errors.email ? "border-[#C62828]" : "border-[#E0E0E0]"
               }`}
             />
@@ -216,14 +216,14 @@ export default function Register() {
                 type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
                 autoComplete="new-password"
-                className={`w-full h-11 px-3 pr-10 rounded-[4px] border text-sm text-[#212121] placeholder-[#BDBDBD] bg-white outline-none transition focus:border-[#1565C0] focus:ring-2 focus:ring-[#E3F2FD] ${
+                className={`w-full h-11 sm:h-11 px-3 pr-10 rounded-[4px] border text-sm text-[#212121] placeholder-[#BDBDBD] bg-white outline-none transition focus:border-[#1565C0] focus:ring-2 focus:ring-[#E3F2FD] ${
                   errors.password ? "border-[#C62828]" : "border-[#E0E0E0]"
                 }`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((p) => !p)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9E9E9E] hover:text-[#616161] transition"
+                className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 text-[#9E9E9E] hover:text-[#616161] transition"
                 tabIndex={-1}
               >
                 {showPassword ? (
@@ -249,7 +249,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full h-11 bg-[#1565C0] hover:bg-[#1152a3] disabled:opacity-70 text-white text-sm font-semibold rounded-[6px] flex items-center justify-center gap-2 transition"
+            className="w-full h-11 sm:h-11 bg-[#1565C0] hover:bg-[#1152a3] disabled:opacity-70 text-white text-sm font-semibold rounded-[6px] flex items-center justify-center gap-2 transition"
           >
             {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
             Create Account
@@ -269,7 +269,7 @@ export default function Register() {
       </div>
 
       {/* Footer */}
-      <p className="text-[11px] text-[#9E9E9E] tracking-widest uppercase mt-6">
+      <p className="text-[11px] text-[#9E9E9E] tracking-widest uppercase mt-5 sm:mt-6">
         © 2024 FitZone Gym • Precision Fitness Management
       </p>
     </div>

@@ -99,8 +99,17 @@ const colorFor = (idx) => BLOCK_COLORS[idx % BLOCK_COLORS.length];
 
 // ── Hours shown on grid ────────────────────────────────────────────
 const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
-const HOUR_HEIGHT = 80; // px per hour
+const HOUR_HEIGHT = window.innerWidth < 640 ? 60 : 80; // px per hour
+// const [HOUR_HEIGHT, setHourHeight] = useState(80);
 
+// useEffect(() => {
+//   const update = () => {
+//     setHourHeight(window.innerWidth < 640 ? 60 : 80);
+//   };
+//   update();
+//   window.addEventListener("resize", update);
+//   return () => window.removeEventListener("resize", update);
+// }, []);
 // ── Appointment Block ──────────────────────────────────────────────
 function ApptBlock({ appt, colorIdx }) {
   const color = colorFor(colorIdx);
@@ -133,7 +142,7 @@ function ApptBlock({ appt, colorIdx }) {
       >
         {service.length > 18 ? service.slice(0, 18) + "…" : service}
       </p>
-      <p className="text-xs font-semibold text-[#212121] leading-tight truncate">
+      <p className="text-[11px] sm:text-xs font-semibold text-[#212121] leading-tight truncate">
         {customer}
       </p>
       {heightPx > 60 && (
@@ -217,15 +226,92 @@ export default function StaffSchedule() {
 
   return (
     <PageWrapper>
-      <div className="flex flex-col h-[calc(100vh-8rem)]">
+      <div className="flex flex-col min-h-[calc(100vh-8rem)]">
         {/* ── Calendar Toolbar ── */}
-        <div className="flex items-center gap-3 mb-4 flex-wrap">
-          {/* Page title */}
-          <h1 className="text-2xl font-black text-text-primary mr-auto">
+        {/* ── Calendar Toolbar ── */}
+        <div className="flex flex-col gap-3 mb-4">
+          {/* ── Top Row ── */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full">
+            <h1 className="text-xl sm:text-2xl font-black text-text-primary mr-auto">
+              My Schedule
+            </h1>
+
+            {/* Search */}
+            <div className="relative w-full sm:w-60">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-border" />
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search appointments..."
+                className="w-full h-9 pl-9 pr-4 rounded-button border border-border text-sm bg-bg outline-none focus:border-primary focus:bg-white transition"
+              />
+            </div>
+          </div>
+
+          {/* ── Bottom Row ── */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Week nav */}
+            <div className="flex items-center gap-1 bg-white border border-border rounded-button px-2">
+              <button
+                onClick={() => setWeekStart((w) => subWeeks(w, 1))}
+                className="w-7 h-8 flex items-center justify-center hover:text-primary transition"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+
+              <span className="text-xs sm:text-sm font-bold text-text-primary px-2 whitespace-nowrap">
+                {format(weekStart, "MMM d")} – {format(weekEnd, "d, yyyy")}
+              </span>
+
+              <button
+                onClick={() => setWeekStart((w) => addWeeks(w, 1))}
+                className="w-7 h-8 flex items-center justify-center hover:text-primary transition"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Today */}
+            <button
+              onClick={() =>
+                setWeekStart(startOfWeek(new Date(), { weekStartsOn: 1 }))
+              }
+              className="text-sm font-semibold text-primary hover:underline px-1"
+            >
+              Today
+            </button>
+
+            {/* View toggle */}
+            <div className="flex bg-bg rounded-button p-0.5 border border-border">
+              {["DAY", "WEEK", "MONTH"].map((v) => (
+                <button
+                  key={v}
+                  onClick={() => setView(v.toLowerCase())}
+                  className={`px-3 py-1 rounded-[4px] text-xs font-bold transition ${
+                    view === v.toLowerCase()
+                      ? "bg-white text-text-primary shadow-sm"
+                      : "text-text-secondary hover:text-text-primary"
+                  }`}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+
+            {/* New Session */}
+            <button className="flex items-center gap-1.5 h-9 px-4 bg-primary hover:bg-primary-hover text-white text-sm font-bold rounded-button transition">
+              <Plus className="w-4 h-4" />
+              New Session
+            </button>
+          </div>
+        </div>
+        {/* <div className="flex flex-col lg:flex-row lg:items-center gap-3 mb-4">
+          {/* Page title 
+          <h1 className="text-xl sm:text-2xl font-black text-text-primary mr-auto">
             My Schedule
           </h1>
 
-          {/* Search */}
+          {/* Search 
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-border" />
             <input
@@ -236,7 +322,7 @@ export default function StaffSchedule() {
             />
           </div>
 
-          {/* Week nav */}
+          {/* Week nav 
           <div className="flex items-center gap-1 bg-white border border-border rounded-button px-2">
             <button
               onClick={() => setWeekStart((w) => subWeeks(w, 1))}
@@ -244,7 +330,7 @@ export default function StaffSchedule() {
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-sm font-bold text-text-primary px-2">
+            <span className="text-xs sm:text-sm font-bold text-text-primary px-2 whitespace-nowrap">
               {format(weekStart, "MMM d")} – {format(weekEnd, "d, yyyy")}
             </span>
             <button
@@ -264,7 +350,7 @@ export default function StaffSchedule() {
             Today
           </button>
 
-          {/* View toggle */}
+          {/* View toggle 
           <div className="flex bg-bg rounded-button p-0.5 border border-border">
             {["DAY", "WEEK", "MONTH"].map((v) => (
               <button
@@ -285,10 +371,11 @@ export default function StaffSchedule() {
             <Plus className="w-4 h-4" />
             New Session
           </button>
-        </div>
+        </div> */}
+
         {/* ── Calendar Grid ── */}
-        <div className="flex-1 overflow-auto">
-          <div className="min-w-[800px]">
+        <div className="flex-1 overflow-auto scrollbar-thin scroll-smooth">
+          <div className="min-w-[700px] sm:min-w-[800px]">
             {/* Day headers */}
             <div
               className="grid sticky top-0 bg-white z-30 border-b border-[#E0E0E0]"
@@ -322,7 +409,7 @@ export default function StaffSchedule() {
 
             {/* Time grid */}
             <div
-              className="grid relative"
+              className="grid relative z-100"
               style={{ gridTemplateColumns: "64px repeat(7, 1fr)" }}
             >
               {/* Hour rows background */}
@@ -358,7 +445,7 @@ export default function StaffSchedule() {
                 {HOURS.map((h) => (
                   <div
                     key={h}
-                    className="absolute right-2 text-[10px] font-bold text-[#BDBDBD] -translate-y-2"
+                    className="absolute right-2 pt-2 text-[10px] font-bold text-[#BDBDBD] -translate-y-2"
                     style={{ top: `${(h - 8) * HOUR_HEIGHT}px` }}
                   >
                     {h < 12
@@ -396,7 +483,7 @@ export default function StaffSchedule() {
         </div>
 
         {/* ── Bottom Stats ── */}
-        <div className="bg-white border-t border-[#E0E0E0] px-6 py-4 grid grid-cols-4 gap-4">
+        <div className="bg-white border-t border-[#E0E0E0] px-4 sm:px-6 py-4 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           {[
             {
               icon: Calendar,
@@ -449,7 +536,7 @@ export default function StaffSchedule() {
       </div>
 
       {/* Floating + button */}
-      <button className="fixed bottom-6 right-6 w-14 h-14 bg-[#1565C0] hover:bg-[#1152a3] text-white rounded-full shadow-[0_4px_16px_rgba(21,101,192,0.4)] flex items-center justify-center transition z-50">
+      <button className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 bg-[#1565C0] hover:bg-[#1152a3] text-white rounded-full shadow-[0_4px_16px_rgba(21,101,192,0.4)] flex items-center justify-center transition z-50">
         <Plus className="w-6 h-6" />
       </button>
       {/* </div> */}

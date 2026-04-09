@@ -24,11 +24,12 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
+  Menu,
   Star,
   Zap,
   CheckCircle2,
 } from "lucide-react";
-
+import { useState } from "react";
 import {
   LineChart,
   Line,
@@ -51,6 +52,8 @@ import {
   getStaffPerformance,
 } from "../../api/admin.api";
 import PageWrapper from "../../components/layout/PageWrapper";
+import React from "react";
+import { useLocation } from "react-router-dom";
 
 // ── Format hour for X axis ─────────────────────────────────────────
 const formatHour = (h) => (h < 12 ? `${h}:00` : `${h === 12 ? 12 : h - 12}:00`);
@@ -124,8 +127,9 @@ function StatusBadge({ status }) {
 }
 
 // ── Admin Sidebar ──────────────────────────────────────────────────
-function AdminSidebar({ onLogout }) {
-  const path = window.location.pathname;
+function AdminSidebar({ onLogout, open, setOpen }) {
+  // const path = window.location.pathname;
+  const { pathname } = useLocation();
   const navItems = [
     { icon: LayoutDashboard, label: "Dashboard", to: "/admin/dashboard" },
     { icon: BookOpen, label: "Bookings", to: "/admin/bookings" },
@@ -136,7 +140,14 @@ function AdminSidebar({ onLogout }) {
   ];
 
   return (
-    <aside className="w-56 min-h-screen bg-white border-r border-[#E0E0E0] flex flex-col fixed left-0 top-0 z-40">
+    <aside
+      className={`
+    fixed top-0 left-0 z-50 h-full w-56 bg-white border-r border-[#E0E0E0] flex flex-col
+    transform transition-transform duration-300
+    ${open ? "translate-x-0" : "-translate-x-full"}
+    lg:translate-x-0
+  `}
+    >
       {/* Logo */}
       <div className="px-4 pt-5 pb-4 border-b border-[#F0F0F0] flex items-center gap-2.5">
         <div className="w-9 h-9 bg-[#1565C0] rounded-[8px] flex items-center justify-center flex-shrink-0">
@@ -155,7 +166,7 @@ function AdminSidebar({ onLogout }) {
       {/* Nav */}
       <nav className="flex-1 px-3 py-4 space-y-0.5">
         {navItems.map(({ icon: Icon, label, to }) => {
-          const isActive = path === to;
+          const isActive = pathname === to;
           return (
             <Link
               key={to}
@@ -202,6 +213,7 @@ function AdminSidebar({ onLogout }) {
 
 // ── Main Page ──────────────────────────────────────────────────────
 export default function AdminDashboard() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -275,13 +287,28 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] flex">
-      <AdminSidebar onLogout={handleLogout} />
-
-      <div className="flex-1 ml-56 flex flex-col min-h-screen">
+      <AdminSidebar
+        onLogout={handleLogout}
+        open={sidebarOpen}
+        setOpen={setSidebarOpen}
+      />
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 bg-black/30 z-40 lg:hidden"
+        />
+      )}
+      <div className="flex-1 lg:ml-56 flex flex-col min-h-screen">
         {/* ── Top Header ── */}
         <header className="bg-white border-b border-[#E0E0E0] px-6 py-3 flex items-center gap-4 sticky top-0 z-30">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded hover:bg-[#F5F5F5]"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
           {/* Search */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative flex-1 max-w-full sm:max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#BDBDBD]" />
             <input
               placeholder="Search appointments, staff or members..."
@@ -294,7 +321,7 @@ export default function AdminDashboard() {
           {/* Icons + user */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 pl-3 border-l border-[#E0E0E0]">
-              <div className="text-right">
+              <div className="hidden sm:block text-right">
                 <p className="text-sm font-bold text-[#212121] leading-none">
                   {user?.name}
                 </p>
@@ -312,9 +339,9 @@ export default function AdminDashboard() {
         </header>
 
         {/* ── Body ── */}
-        <div className="flex-1 p-6 space-y-6">
+        <div className="flex-1 p-4 sm:p-6 space-y-6">
           {/* Page heading */}
-          <div className="flex items-start justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
             <div>
               <h1 className="text-2xl font-black text-[#212121]">
                 Dashboard Overview
@@ -324,25 +351,25 @@ export default function AdminDashboard() {
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <button className="flex items-center gap-2 h-9 px-4 bg-white border border-[#E0E0E0] rounded-[6px] text-sm font-semibold text-[#424242] hover:bg-[#F5F5F5] transition">
+              <button className="flex flex-wrap items-center gap-2 sm:gap-3     h-9 px-4 bg-white border border-[#E0E0E0] rounded-[6px] text-sm font-semibold text-[#424242] hover:bg-[#F5F5F5] transition">
                 <Calendar className="w-4 h-4" />
                 Last 30 Days
               </button>
-              <button className="flex items-center gap-2 h-9 px-4 bg-[#1565C0] hover:bg-[#1152a3] text-white text-sm font-bold rounded-[6px] transition">
+              <button className="flex flex-wrap items-center gap-2 sm:gap-3 h-9 px-4 bg-[#1565C0] hover:bg-[#1152a3] text-white text-sm font-bold rounded-[6px] transition">
                 Export PDF
               </button>
             </div>
           </div>
 
           {/* Stat cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {statCards.map((card) => (
               <StatCard key={card.label} {...card} />
             ))}
           </div>
 
           {/* Charts row */}
-          <div className="grid lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Line chart */}
             <div className="bg-white rounded-[8px] border border-[#E0E0E0] p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
               <div className="flex items-start justify-between mb-1">
@@ -358,7 +385,7 @@ export default function AdminDashboard() {
                   <MoreVertical className="w-4 h-4 text-[#9E9E9E]" />
                 </button>
               </div>
-              <div className="h-52 mt-4">
+              <div className="h-40 sm:h-52 mt-4">
                 {trends.length === 0 ? (
                   <div className="h-full flex items-center justify-center">
                     <p className="text-sm text-[#BDBDBD]">No data yet</p>
@@ -443,7 +470,7 @@ export default function AdminDashboard() {
                   <MoreVertical className="w-4 h-4 text-[#9E9E9E]" />
                 </button>
               </div>
-              <div className="h-52 mt-4">
+              <div className="h-40 sm:h-52 mt-4">
                 {busyHours.length === 0 ? (
                   <div className="h-full flex items-center justify-center">
                     <p className="text-sm text-[#BDBDBD]">No data yet</p>

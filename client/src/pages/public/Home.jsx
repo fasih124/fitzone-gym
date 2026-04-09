@@ -95,7 +95,7 @@ function StaffCard({ staff }) {
 
       <button
         onClick={() => navigate(`/staff/${staff.id}`)}
-        className="w-full h-10 bg-[#1565C0] hover:bg-[#1152a3] text-white text-sm font-semibold rounded-[6px] transition mt-auto"
+        className="w-full h-11 sm:h-10 bg-[#1565C0] hover:bg-[#1152a3] text-white text-sm font-semibold rounded-[6px] transition mt-auto"
       >
         Book Session
       </button>
@@ -116,26 +116,17 @@ export default function Home() {
   const staffList = staffData?.data?.staff ?? [];
 
   return (
-    <div className="min-h-screen  flex flex-col bg-[#F5F5F5]">
+    <div className="min-h-screen flex flex-col bg-[#F5F5F5] overflow-x-hidden">
       {/* ── Navbar ── */}
-      <nav className="h-14 bg-white border-b border-[#E0E0E0] flex items-center px-6 md:px-10 sticky top-0 z-50">
+      <nav className="min-h-14 bg-white border-b border-[#E0E0E0]   items-center px-4 sm:px-6 md:px-10 flex flex-wrap gap-2 sticky top-0 z-50">
         <Link
           to="/"
           className="text-xl font-black italic text-[#1565C0] tracking-tight mr-auto"
         >
           FitZone Gym
         </Link>
-        {/* <div className="hidden md:flex items-center gap-8 text-sm text-[#616161] font-medium mr-8">
-          {["Classes", "Memberships", "Locations", "Schedule"].map((item) => (
-            <span
-              key={item}
-              className="hover:text-[#212121] cursor-pointer transition"
-            >
-              {item}
-            </span>
-          ))}
-        </div> */}
-        <div className="flex items-center gap-3">
+
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
           {user ? (
             <Link
               to={
@@ -175,7 +166,7 @@ export default function Home() {
       </nav>
 
       {/* ── Hero ── */}
-      <section className="relative py-12 overflow-hidden bg-linear-to-br from-[#1565C0] via-[#1976D2] to-[#1565C0] min-h-[480px] flex items-center">
+      <section className="relative py-10 sm:py-12 overflow-hidden bg-linear-to-br from-[#1565C0] via-[#1976D2] to-[#1565C0] min-h-[480px] flex items-center">
         {/* Background pattern */}
         <div
           className="absolute inset-0 opacity-10"
@@ -188,16 +179,16 @@ export default function Home() {
         <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-10 w-full py-16 grid md:grid-cols-2 gap-10 items-center">
           {/* Text */}
           <div>
-            <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight mb-4">
               Book Your
               <br />
               <span className="text-[#90CAF9]">Session Online</span>
             </h1>
-            <p className="text-[#BBDEFB] text-base md:text-lg mb-8 max-w-md leading-relaxed">
+            <p className="text-[#BBDEFB] text-sm sm:text-base md:text-lg mb-8 max-w-md leading-relaxed">
               Professional trainers, flexible scheduling, and state-of-the-art
               facilities designed for elite performance.
             </p>
-            <div className="flex items-center gap-4 flex-wrap">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <a
                 href="#trainers"
                 className="h-11 px-6 bg-white text-[#1565C0] font-bold text-sm rounded-[6px] flex items-center hover:bg-[#E3F2FD] transition"
@@ -238,8 +229,8 @@ export default function Home() {
         </div>
       </section>
       {/* ── Stats Bar ── */}
-      <section className="bg-[#1A1A2E] mx-24 py-8 px-6 -m-16 z-11 rounded-md">
-        <div className="max-w-3xl mx-auto grid grid-cols-3 gap-6 text-center">
+      <section className="bg-[#1A1A2E] mx-4 sm:mx-6 md:mx-24 py-6 sm:py-8 px-4 sm:px-6 -mt-10 md:-mt-16 rounded-md z-50">
+        <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
           {[
             { value: "4", label: "Expert Trainers", icon: Users },
             { value: "500+", label: "Sessions Booked", icon: TrendingUp },
@@ -260,7 +251,7 @@ export default function Home() {
           <p className="text-center text-xs font-bold tracking-widest text-[#9E9E9E] uppercase mb-8">
             Trusted by athletes across all disciplines
           </p>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             {[
               {
                 quote:
@@ -307,7 +298,7 @@ export default function Home() {
       </section>
 
       {/* ── Meet Our Trainers ── */}
-      <section id="trainers" className="py-14 px-6">
+      <section id="trainers" className="py-12 sm:py-14 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-black text-[#212121] mb-2">
@@ -321,7 +312,7 @@ export default function Home() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="bg-white rounded-[8px] shadow-card p-6 animate-pulse"
+                  className="bg-white rounded-[8px] shadow-card p-4 sm:p-6 animate-pulse"
                 >
                   <div className="w-20 h-20 bg-[#E0E0E0] rounded-full mx-auto mb-4" />
                   <div className="h-4 bg-[#E0E0E0] rounded w-2/3 mx-auto mb-2" />
@@ -355,7 +346,7 @@ export default function Home() {
               Get started on your fitness journey in three simple steps
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
             {[
               {
                 icon: UserCheck,
@@ -389,8 +380,8 @@ export default function Home() {
       </section>
 
       {/* ── Footer ── */}
-      <footer className="bg-white  border-t border-[#E0E0E0] px-6 md:px-10 pt-10 pb-4">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8 mb-8">
+      <footer className="bg-white  border-t border-[#E0E0E0]    px-4 sm:px-6 md:px-10 pt-10 pb-4">
+        <div className="max-w-5xl mx-auto grid sm:grid-cols-2 md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div>
             <span className="text-xl font-black italic text-[#1565C0] tracking-tight">

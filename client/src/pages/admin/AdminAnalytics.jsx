@@ -15,6 +15,8 @@ import {
   Search,
   Plus,
   Download,
+  Menu,
+  X,
   Zap,
   TrendingUp,
   TrendingDown,
@@ -52,7 +54,7 @@ import {
 } from "../../api/admin.api";
 
 // ── Sidebar ────────────────────────────────────────────────────────
-function AdminSidebar({ onLogout }) {
+function AdminSidebar({ onLogout, open, setOpen }) {
   const path = window.location.pathname;
   const navItems = [
     { icon: LayoutDashboard, label: "Dashboard", to: "/admin/dashboard" },
@@ -64,14 +66,21 @@ function AdminSidebar({ onLogout }) {
   ];
 
   return (
-    <aside className="w-56 min-h-screen bg-white border-r border-[#E0E0E0] flex flex-col fixed left-0 top-0 z-40">
+    <aside
+      className={`
+    fixed top-0 left-0 z-50 h-full w-56 bg-white border-r border-[#E0E0E0] flex flex-col
+    transform transition-transform duration-300
+    ${open ? "translate-x-0" : "-translate-x-full"}
+    lg:translate-x-0
+  `}
+    >
       {/* Logo */}
       <div className="px-4 pt-5 pb-4 border-b border-[#F0F0F0] flex items-center gap-2.5">
-        <div className="w-9 h-9 bg-[#1565C0] rounded-[8px] flex items-center justify-center flex-shrink-0">
+        <div className="w-9 h-9 bg-primary rounded-[8px] flex items-center justify-center shrink-0">
           <Zap className="w-5 h-5 text-white" />
         </div>
         <div>
-          <p className="text-sm font-black text-[#212121] leading-none">
+          <p className="text-sm font-black text-text-primary leading-none">
             FitZone Admin
           </p>
           <p className="text-[9px] font-bold tracking-widest text-[#9E9E9E] uppercase mt-0.5">
@@ -212,6 +221,7 @@ const fmtHour = (h) => {
 
 // ── Main Page ──────────────────────────────────────────────────────
 export default function AdminAnalytics() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [range, setRange] = useState("30D");
@@ -307,12 +317,28 @@ export default function AdminAnalytics() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] flex">
-      <AdminSidebar onLogout={handleLogout} />
+      <AdminSidebar
+        onLogout={handleLogout}
+        open={sidebarOpen}
+        setOpen={setSidebarOpen}
+      />
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 bg-black/30 z-40 lg:hidden"
+        />
+      )}
 
-      <div className="flex-1 ml-56 flex flex-col min-h-screen">
+      <div className="flex-1 lg:ml-56 flex flex-col min-h-screen">
         {/* Header */}
         <header className="bg-white border-b border-[#E0E0E0] px-6 py-3 flex items-center gap-4 sticky top-0 z-30">
-          <div className="relative flex-1 max-w-md">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded hover:bg-[#F5F5F5]"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+          <div className="relative flex-1 max-w-full sm:max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#BDBDBD]" />
             <input
               placeholder="Search analytics..."
@@ -339,9 +365,9 @@ export default function AdminAnalytics() {
           </div>
         </header>
 
-        <div className="flex-1 p-6 space-y-5">
+        <div className="flex flex-col flex-1 p-6 space-y-5">
           {/* Page heading + time range */}
-          <div className="flex items-start justify-between flex-wrap gap-3">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-3 lg:justify-between">
             <div>
               <h1 className="text-2xl font-black text-[#212121]">
                 Performance Intelligence
@@ -376,7 +402,7 @@ export default function AdminAnalytics() {
           </div>
 
           {/* Stat cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {statCards.map(
               ({
                 icon: Icon,
@@ -432,7 +458,7 @@ export default function AdminAnalytics() {
                 Export Dataset
               </button>
             </div>
-            <div className="h-56">
+            <div className="h-40 sm:h-56">
               {trends.length === 0 ? (
                 <div className="h-full flex items-center justify-center">
                   <p className="text-sm text-[#BDBDBD]">
@@ -500,7 +526,7 @@ export default function AdminAnalytics() {
           </div>
 
           {/* Two-column: Bar chart + Donut */}
-          <div className="grid lg:grid-cols-[1fr_280px] gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-4">
             {/* Bar chart */}
             <div className="bg-white rounded-[8px] border border-[#E0E0E0] p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
               <h3 className="text-base font-black text-[#212121] mb-0.5">

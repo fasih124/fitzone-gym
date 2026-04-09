@@ -189,7 +189,7 @@ function MiniCalendar({ blockedDates, onToggleDate }) {
 function BlockCard({ dateStr, onRemove }) {
   const date = parseISO(dateStr.slice(0, 10));
   return (
-    <div className="flex items-center gap-3 p-3 bg-white border border-[#E0E0E0] rounded-[8px]">
+    <div className="flex items-center gap-3 p-3 bg-white border border-[#E0E0E0] rounded-[8px] flex-wrap">
       <div className="w-12 flex-shrink-0 bg-[#FFF3E0] border border-[#FFE0B2] rounded-[6px] flex flex-col items-center py-1.5">
         <span className="text-[9px] font-black tracking-widest text-[#E65100] uppercase">
           {format(date, "MMM")}
@@ -324,12 +324,12 @@ export default function StaffAvailability() {
         </h1>
       </div>
 
-      <div className="grid lg:grid-cols-[1fr_340px] gap-6 pb-20">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4 sm:gap-6 pb-24">
         {/* ── LEFT: Weekly Schedule ── */}
         <div>
           {/* Card header */}
           <div className="bg-white rounded-[8px] border border-[#E0E0E0] overflow-hidden">
-            <div className="flex items-start justify-between px-6 py-4 border-b border-[#F0F0F0]">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 px-4 sm:px-6 py-4 border-[#F0F0F0] text-left sm:text-right">
               <div>
                 <h2 className="text-lg font-black text-[#212121]">
                   Weekly Recurring Schedule
@@ -357,37 +357,37 @@ export default function StaffAvailability() {
                 return (
                   <div
                     key={day}
-                    className={`flex items-center gap-4 px-6 py-4 transition ${
+                    className={`flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 transition ${
                       isOn ? "bg-white" : "bg-[#FAFAFA]"
                     }`}
                   >
                     {/* Day name */}
                     <span
-                      className={`w-28 text-sm font-black tracking-wider uppercase flex-shrink-0 ${
+                      className={`w-full sm:w-28 text-sm font-black tracking-wider uppercase ${
                         isOn ? "text-[#212121]" : "text-[#BDBDBD]"
                       }`}
                     >
                       {DAY_LABELS[day]}
                     </span>
+                    <div className="flex items-center justify-end gap-2 sm:gap-3 w-full sm:w-auto">
+                      {/* Toggle */}
+                      <Toggle
+                        checked={isOn}
+                        onChange={(val) => handleToggleDay(day, val)}
+                      />
 
-                    {/* Toggle */}
-                    <Toggle
-                      checked={isOn}
-                      onChange={(val) => handleToggleDay(day, val)}
-                    />
-
-                    {/* Status label */}
-                    <span
-                      className={`text-xs font-black tracking-widest uppercase w-16 flex-shrink-0 ${
-                        isOn ? "text-[#1565C0]" : "text-[#BDBDBD]"
-                      }`}
-                    >
-                      {isOn ? "WORKING" : "OFF"}
-                    </span>
-
+                      {/* Status label */}
+                      <span
+                        className={`text-xs font-black tracking-widest uppercase w-16 flex-shrink-0 ${
+                          isOn ? "text-[#1565C0]" : "text-[#BDBDBD]"
+                        }`}
+                      >
+                        {isOn ? "WORKING" : "OFF"}
+                      </span>
+                    </div>
                     {/* Time inputs or hint */}
                     {isOn ? (
-                      <div className="flex items-center gap-2 flex-1">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 w-full">
                         <TimeInput
                           value={dayData.startTime}
                           onChange={(val) =>
@@ -419,7 +419,7 @@ export default function StaffAvailability() {
         {/* ── RIGHT: Blocked Dates ── */}
         <div className="space-y-4">
           {/* Blocked Dates card */}
-          <div className="bg-white rounded-[8px] border border-[#E0E0E0] p-5">
+          <div className="bg-white rounded-[8px] border border-[#E0E0E0] p-4 sm:p-5">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-black text-[#212121]">
                 Blocked Dates
@@ -436,6 +436,7 @@ export default function StaffAvailability() {
 
             {/* Mini calendar */}
             <MiniCalendar
+              className="h-7 sm:h-8 w-full flex items-center justify-center rounded-full text-xs"
               blockedDates={blockedDates}
               onToggleDate={handleToggleDate}
             />
@@ -468,7 +469,7 @@ export default function StaffAvailability() {
           </div>
 
           {/* Tip card */}
-          <div className="bg-[#1565C0] rounded-[8px] p-5">
+          <div className="bg-[#1565C0] rounded-[8px] p-5  border border-[#E0E0E0] p-4 sm:p-5">
             <Lightbulb className="w-6 h-6 text-[#90CAF9] mb-2" />
             <h3 className="text-base font-black text-white mb-2">
               Optimizing Your Slots
@@ -482,10 +483,10 @@ export default function StaffAvailability() {
       </div>
 
       {/* ── Sticky bottom bar ── */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#E0E0E0] px-6 py-4 flex items-center justify-between z-30">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#E0E0E0] px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 z-30">
         <div className="flex items-center gap-2">
           <Info className="w-4 h-4 text-[#1565C0] flex-shrink-0" />
-          <p className="text-sm text-[#616161]">
+          <p className="text-xs sm:text-sm text-[#616161]">
             Changes will affect all future bookings from{" "}
             <span className="font-bold text-[#212121]">next Monday</span>.
           </p>
@@ -494,7 +495,7 @@ export default function StaffAvailability() {
           <button
             onClick={handleDiscard}
             disabled={!isDirty || saving}
-            className="h-10 px-5 text-sm font-semibold text-[#616161] hover:text-[#212121] disabled:opacity-40 transition"
+            className=" h-10 px-5 text-sm font-semibold text-[#616161] hover:text-[#212121] disabled:opacity-40 transition"
           >
             Discard
           </button>

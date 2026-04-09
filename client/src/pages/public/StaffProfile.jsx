@@ -161,7 +161,7 @@ function TimeSlots({ slots, selectedSlot, onSelect }) {
     );
 
   return (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
       {slots.map((slot) => {
         const isSelected = selectedSlot?.start === slot.start;
         const isBooked = false; // API only returns available slots — all are bookable
@@ -309,28 +309,17 @@ export default function StaffProfile() {
     step === 1 ? "STEP 1 OF 3" : step === 2 ? "STEP 2 OF 3" : "STEP 3 OF 3";
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] flex flex-col">
+    <div className="min-h-screen bg-[#F5F5F5] flex flex-col overflow-x-hidden">
       {/* Navbar */}
-      <nav className="h-14 bg-white border-b border-[#E0E0E0] flex items-center px-6 md:px-10 sticky top-0 z-50">
+      <nav className="min-h-14 bg-white border-b border-[#E0E0E0] flex items-center px-4 sm:px-6 md:px-10 flex flex-wrap gap-2 sticky top-0 z-50">
         <Link
           to="/"
           className="text-xl font-black italic text-[#1565C0] tracking-tight mr-auto"
         >
           FitZone Gym
         </Link>
-        {/* <div className="hidden md:flex items-center gap-8 text-sm text-[#616161] font-medium mr-8">
-          {["Classes", "Memberships", "Locations", "Schedule"].map(
-            (item, i) => (
-              <span
-                key={item}
-                className={`hover:text-[#212121] cursor-pointer transition ${i === 2 ? "text-[#1565C0] border-b-2 border-[#1565C0] pb-0.5" : ""}`}
-              >
-                {item}
-              </span>
-            ),
-          )}
-        </div> */}
-        <div className="flex items-center gap-3">
+
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
           {user ? (
             <Link
               to={
@@ -367,19 +356,19 @@ export default function StaffProfile() {
       </nav>
 
       {/* Main content */}
-      <div className="max-w-6xl mx-auto w-full px-4 md:px-8 py-8 grid md:grid-cols-[1fr_380px] gap-8 items-start">
+      <div className="max-w-6xl mx-auto w-full  px-3 sm:px-4 md:px-8 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 items-start">
         {/* ── LEFT COLUMN ── */}
         <div className="space-y-8">
           {/* Profile header */}
-          <div className="flex gap-5 items-start">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
             {staff.avatar ? (
               <img
                 src={staff.avatar}
                 alt={staff.name}
-                className="w-24 h-24 rounded-[8px] object-cover border border-[#E0E0E0] flex-shrink-0"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-[8px] object-cover border border-[#E0E0E0] flex-shrink-0"
               />
             ) : (
-              <div className="w-24 h-24 rounded-[8px] bg-[#E3F2FD] flex items-center justify-center flex-shrink-0">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[8px] bg-[#E3F2FD] flex items-center justify-center flex-shrink-0">
                 <UserCheck className="w-10 h-10 text-[#1565C0]" />
               </div>
             )}
@@ -427,14 +416,14 @@ export default function StaffProfile() {
                       setSelectedSlot(null);
                       setStep(1);
                     }}
-                    className={`text-left p-4 rounded-[8px] border-2 transition ${
+                    className={`text-left  p-3 sm:p-4  rounded-[8px] border-2 transition ${
                       selectedService?._id === service._id
                         ? "border-[#1565C0] bg-[#E3F2FD]"
                         : "border-[#E0E0E0] bg-white hover:border-[#BDBDBD]"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-sm font-bold text-[#212121]">
+                      <span className=" text-sm sm:text-base font-bold text-[#212121]">
                         {service.name}
                       </span>
                       <span className="text-sm font-black text-[#1565C0]">
@@ -459,8 +448,8 @@ export default function StaffProfile() {
               <h2 className="text-lg font-black text-[#212121] border-l-4 border-[#1565C0] pl-3 mb-4">
                 Working Hours
               </h2>
-              <div className="bg-white rounded-[8px] border border-[#E0E0E0] overflow-hidden">
-                <div className="grid grid-cols-4 px-4 py-2 bg-[#F5F5F5] border-b border-[#E0E0E0]">
+              <div className="bg-white rounded-[8px] border border-[#E0E0E0] overflow-x-auto">
+                <div className="grid grid-cols-4 min-w-[500px]  px-4 py-2 bg-[#F5F5F5] border-b border-[#E0E0E0]">
                   {["DAY", "START", "END", "SLOT"].map((h) => (
                     <span
                       key={h}
@@ -517,9 +506,9 @@ export default function StaffProfile() {
         </div>
 
         {/* ── RIGHT COLUMN — Booking Widget ── */}
-        <div className="space-y-4 md:sticky md:top-20">
+        <div className="space-y-4 lg:sticky lg:top-20">
           {/* Main booking card */}
-          <div className="bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-5">
+          <div className="bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-4 sm:p-5">
             {/* Header */}
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-xl font-black text-[#212121]">
@@ -598,8 +587,8 @@ export default function StaffProfile() {
             {step === 3 && selectedDate && selectedSlot && (
               <div className="space-y-4">
                 {/* Re-show calendar collapsed summary */}
-                <div className="bg-[#F8FAFF] border border-[#E3F2FD] rounded-[8px] p-4 flex items-start gap-3">
-                  <div className="w-9 h-9 bg-[#1565C0] rounded-[6px] flex items-center justify-center flex-shrink-0">
+                <div className="bg-[#F8FAFF] border border-[#E3F2FD] rounded-[8px]  p-3 sm:p-4 flex items-start gap-3">
+                  <div className="w-9  h-10 sm:h-9  bg-[#1565C0] rounded-[6px] flex items-center justify-center flex-shrink-0">
                     <Calendar className="w-4 h-4 text-white" />
                   </div>
                   <div>
@@ -632,7 +621,7 @@ export default function StaffProfile() {
                 <button
                   onClick={handleConfirm}
                   disabled={booking}
-                  className="w-full h-12 bg-[#1565C0] hover:bg-[#1152a3] disabled:opacity-70 text-white font-bold text-sm rounded-[6px] transition"
+                  className="w-full h-12 sm:h-11 bg-[#1565C0] hover:bg-[#1152a3] disabled:opacity-70 text-white font-bold text-sm rounded-[6px] transition"
                 >
                   {booking ? "Confirming..." : "Confirm Booking"}
                 </button>
@@ -666,8 +655,8 @@ export default function StaffProfile() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-[#E0E0E0] px-6 md:px-10 pt-10 pb-4 mt-auto">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8 mb-8">
+      <footer className="bg-white border-t border-[#E0E0E0] px-4 sm:px-6 md:px-10 pt-10 pb-4 mt-auto">
+        <div className="max-w-5xl mx-auto  grid sm:grid-cols-2 md:grid-cols-3 gap-8 mb-8">
           <div>
             <span className="text-xl font-black italic text-[#1565C0] tracking-tight">
               FitZone Gym

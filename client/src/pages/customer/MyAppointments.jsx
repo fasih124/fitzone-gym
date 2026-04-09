@@ -66,16 +66,110 @@ function DateBlock({ dateStr, muted }) {
 }
 
 // ── Appointment Row ────────────────────────────────────────────────
+// function AppointmentRow({ appt, onCancel, cancelling }) {
+//   const [notesOpen, setNotesOpen] = useState(false);
+//   // AppointmentRow only receives upcoming or past appts — check by status only
+//   const isUpcoming = ["confirmed", "pending"].includes(appt.status);
+//   const hasNotes = appt.status === "completed" && appt.notes;
+
+//   const start = appt.startTime ? formatTime(appt.startTime) : null;
+//   const end = appt.endTime ? formatTime(appt.endTime) : null;
+
+//   // Icon per service type
+//   const Icon = appt.service?.name?.toLowerCase().includes("hiit")
+//     ? Zap
+//     : appt.service?.name?.toLowerCase().includes("yoga")
+//       ? Calendar
+//       : Dumbbell;
+
+//   return (
+//     <div className="bg-white rounded-[8px] border border-[#E0E0E0] overflow-hidden">
+//       <div className="flex items-center gap-4 p-4">
+//         {/* Date block */}
+//         <DateBlock dateStr={appt.date} muted={!isUpcoming} />
+
+//         {/* Info */}
+//         <div className="flex-1 min-w-0">
+//           {/* Time */}
+//           {start && (
+//             <div className="flex items-center gap-1.5 mb-1">
+//               <Clock
+//                 className={`w-3.5 h-3.5 ${isUpcoming ? "text-[#1565C0]" : "text-[#9E9E9E]"}`}
+//               />
+//               <span
+//                 className={`text-xs font-bold ${isUpcoming ? "text-[#1565C0]" : "text-[#9E9E9E]"}`}
+//               >
+//                 {start}
+//                 {end ? ` — ${end}` : ""}
+//               </span>
+//             </div>
+//           )}
+//           {/* Service name */}
+//           <p className="text-base font-black text-[#212121] truncate">
+//             {appt.serviceId?.name ?? "Session"}
+//           </p>
+//           {/* Trainer */}
+//           <div className="flex items-center gap-1 mt-0.5">
+//             <Icon className="w-3 h-3 text-[#9E9E9E]" />
+//             <span className="text-xs text-[#9E9E9E]">
+//               {appt.staffId?.speciality ?? "Trainer"}
+//             </span>
+//           </div>
+//         </div>
+
+//         {/* Actions */}
+//         <div className="flex items-center gap-3 flex-shrink-0">
+//           <StatusBadge status={appt.status} />
+
+//           {isUpcoming && (
+//             <button
+//               onClick={() => onCancel(appt._id)}
+//               disabled={cancelling}
+//               className="text-sm font-bold text-[#C62828] hover:text-[#B71C1C] transition disabled:opacity-50"
+//             >
+//               CANCEL
+//             </button>
+//           )}
+
+//           {hasNotes && (
+//             <button
+//               onClick={() => setNotesOpen((o) => !o)}
+//               className="flex items-center gap-1 text-sm font-bold text-[#1565C0] hover:text-[#1152a3] transition"
+//             >
+//               VIEW NOTES
+//               {notesOpen ? (
+//                 <ChevronUp className="w-4 h-4" />
+//               ) : (
+//                 <ChevronDown className="w-4 h-4" />
+//               )}
+//             </button>
+//           )}
+//         </div>
+//       </div>
+
+//       {/* Notes panel */}
+//       {notesOpen && appt.notes && (
+//         <div className="border-t border-[#F0F0F0] bg-[#FAFAFA] px-6 py-4">
+//           <p className="text-[10px] font-black tracking-widest text-[#1565C0] uppercase mb-2">
+//             Trainer's Notes
+//           </p>
+//           <p className="text-sm text-[#424242] italic leading-relaxed">
+//             "{appt.notes}"
+//           </p>
+//         </div>
+//       )}
+//     </div>
+//   );
+// }
 function AppointmentRow({ appt, onCancel, cancelling }) {
   const [notesOpen, setNotesOpen] = useState(false);
-  // AppointmentRow only receives upcoming or past appts — check by status only
+
   const isUpcoming = ["confirmed", "pending"].includes(appt.status);
   const hasNotes = appt.status === "completed" && appt.notes;
 
   const start = appt.startTime ? formatTime(appt.startTime) : null;
   const end = appt.endTime ? formatTime(appt.endTime) : null;
 
-  // Icon per service type
   const Icon = appt.service?.name?.toLowerCase().includes("hiit")
     ? Zap
     : appt.service?.name?.toLowerCase().includes("yoga")
@@ -84,48 +178,53 @@ function AppointmentRow({ appt, onCancel, cancelling }) {
 
   return (
     <div className="bg-white rounded-[8px] border border-[#E0E0E0] overflow-hidden">
-      <div className="flex items-center gap-4 p-4">
-        {/* Date block */}
-        <DateBlock dateStr={appt.date} muted={!isUpcoming} />
+      {/* MOBILE → column | DESKTOP → row */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4">
+        {/* Top section (date + info) */}
+        <div className="flex gap-3 sm:gap-4 flex-1">
+          {/* Date block smaller on mobile */}
+          <div className="w-14 sm:w-16 flex-shrink-0">
+            <DateBlock dateStr={appt.date} muted={!isUpcoming} />
+          </div>
 
-        {/* Info */}
-        <div className="flex-1 min-w-0">
-          {/* Time */}
-          {start && (
-            <div className="flex items-center gap-1.5 mb-1">
-              <Clock
-                className={`w-3.5 h-3.5 ${isUpcoming ? "text-[#1565C0]" : "text-[#9E9E9E]"}`}
-              />
-              <span
-                className={`text-xs font-bold ${isUpcoming ? "text-[#1565C0]" : "text-[#9E9E9E]"}`}
-              >
-                {start}
-                {end ? ` — ${end}` : ""}
+          {/* Info */}
+          <div className="flex-1 min-w-0">
+            {start && (
+              <div className="flex items-center gap-1.5 mb-1">
+                <Clock
+                  className={`w-3.5 h-3.5 ${isUpcoming ? "text-[#1565C0]" : "text-[#9E9E9E]"}`}
+                />
+                <span
+                  className={`text-xs font-bold ${isUpcoming ? "text-[#1565C0]" : "text-[#9E9E9E]"}`}
+                >
+                  {start}
+                  {end ? ` — ${end}` : ""}
+                </span>
+              </div>
+            )}
+
+            <p className="text-sm sm:text-base font-black text-[#212121] truncate">
+              {appt.serviceId?.name ?? "Session"}
+            </p>
+
+            <div className="flex items-center gap-1 mt-0.5">
+              <Icon className="w-3 h-3 text-[#9E9E9E]" />
+              <span className="text-xs text-[#9E9E9E]">
+                {appt.staffId?.speciality ?? "Trainer"}
               </span>
             </div>
-          )}
-          {/* Service name */}
-          <p className="text-base font-black text-[#212121] truncate">
-            {appt.serviceId?.name ?? "Session"}
-          </p>
-          {/* Trainer */}
-          <div className="flex items-center gap-1 mt-0.5">
-            <Icon className="w-3 h-3 text-[#9E9E9E]" />
-            <span className="text-xs text-[#9E9E9E]">
-              {appt.staffId?.speciality ?? "Trainer"}
-            </span>
           </div>
         </div>
 
-        {/* Actions */}
-        <div className="flex items-center gap-3 flex-shrink-0">
+        {/* Actions → STACK on mobile */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
           <StatusBadge status={appt.status} />
 
           {isUpcoming && (
             <button
               onClick={() => onCancel(appt._id)}
               disabled={cancelling}
-              className="text-sm font-bold text-[#C62828] hover:text-[#B71C1C] transition disabled:opacity-50"
+              className="text-xs sm:text-sm font-bold text-[#C62828] hover:text-[#B71C1C] transition"
             >
               CANCEL
             </button>
@@ -134,7 +233,7 @@ function AppointmentRow({ appt, onCancel, cancelling }) {
           {hasNotes && (
             <button
               onClick={() => setNotesOpen((o) => !o)}
-              className="flex items-center gap-1 text-sm font-bold text-[#1565C0] hover:text-[#1152a3] transition"
+              className="flex items-center gap-1 text-xs sm:text-sm font-bold text-[#1565C0]"
             >
               VIEW NOTES
               {notesOpen ? (
@@ -147,9 +246,9 @@ function AppointmentRow({ appt, onCancel, cancelling }) {
         </div>
       </div>
 
-      {/* Notes panel */}
+      {/* Notes */}
       {notesOpen && appt.notes && (
-        <div className="border-t border-[#F0F0F0] bg-[#FAFAFA] px-6 py-4">
+        <div className="border-t border-[#F0F0F0] bg-[#FAFAFA] px-4 sm:px-6 py-4">
           <p className="text-[10px] font-black tracking-widest text-[#1565C0] uppercase mb-2">
             Trainer's Notes
           </p>
@@ -231,41 +330,7 @@ export default function MyAppointments() {
   return (
     <PageWrapper>
       <div className="min-h-screen bg-[#F5F5F5] flex flex-col">
-        {/* Navbar */}
-        {/* <nav className="h-14 bg-white border-b border-[#E0E0E0] flex items-center px-6 md:px-10 sticky top-0 z-50">
-        <Link
-          to="/"
-          className="text-xl font-black italic text-[#1565C0] tracking-tight mr-auto"
-        >
-          FitZone Gym
-        </Link>
-        <div className="hidden md:flex items-center gap-8 text-sm text-[#616161] font-medium mr-8">
-          {["Classes", "Memberships", "Locations", "Schedule"].map((item) => (
-            <span
-              key={item}
-              className="hover:text-[#212121] cursor-pointer transition"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-        <div className="flex items-center gap-3">
-          <Link
-            to="/dashboard"
-            className="text-sm font-medium text-[#616161] hover:text-[#1565C0] transition"
-          >
-            Dashboard
-          </Link>
-          <Link
-            to="/profile"
-            className="w-8 h-8 bg-[#E3F2FD] rounded-full flex items-center justify-center"
-          >
-            <User className="w-4 h-4 text-[#1565C0]" />
-          </Link>
-        </div>
-      </nav> */}
-
-        <div className="max-w-3xl mx-auto w-full px-4 md:px-8 py-8">
+        <div className="max-w-3xl mx-auto w-full px-3 sm:px-4 md:px-8 py-6 sm:py-8">
           {/* Heading */}
           <h1 className="text-3xl font-black text-[#212121] mb-1">
             My Appointments
@@ -275,7 +340,7 @@ export default function MyAppointments() {
           </p>
 
           {/* Tabs */}
-          <div className="flex gap-6 border-b border-[#E0E0E0] mb-6">
+          <div className="flex gap-4 sm:gap-6 border-b border-[#E0E0E0] mb-6 overflow-x-auto">
             {["upcoming", "past"].map((t) => (
               <button
                 key={t}
@@ -304,7 +369,7 @@ export default function MyAppointments() {
             /* ── UPCOMING TAB ── */
             <div className="space-y-3">
               {upcoming.length === 0 ? (
-                <div className="bg-white rounded-[8px] border border-[#E0E0E0] p-10 text-center">
+                <div className="bg-white rounded-[8px] border border-[#E0E0E0] p-6 sm:p-10 text-center">
                   <div className="w-12 h-12 bg-[#E3F2FD] rounded-full flex items-center justify-center mx-auto mb-3">
                     <Calendar className="w-6 h-6 text-[#1565C0]" />
                   </div>
@@ -376,7 +441,7 @@ export default function MyAppointments() {
               )}
 
               {past.length === 0 && (
-                <div className="bg-white rounded-[8px] border border-[#E0E0E0] p-10 text-center">
+                <div className="bg-white rounded-[8px] border border-[#E0E0E0] p-6 sm:p-10 text-center">
                   <p className="text-sm text-[#9E9E9E]">
                     No past appointments yet.
                   </p>

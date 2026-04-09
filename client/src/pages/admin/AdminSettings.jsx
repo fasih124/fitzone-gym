@@ -31,8 +31,9 @@ import useAuth from "../../hooks/useAuth";
 import { getSettings, updateSettings } from "../../api/admin.api";
 
 // ── Sidebar ────────────────────────────────────────────────────────
-function AdminSidebar({ onLogout }) {
+function AdminSidebar({ onLogout, sidebarOpen, setSidebarOpen }) {
   const path = window.location.pathname;
+
   const navItems = [
     { icon: LayoutDashboard, label: "Dashboard", to: "/admin/dashboard" },
     { icon: BookOpen, label: "Bookings", to: "/admin/bookings" },
@@ -43,7 +44,18 @@ function AdminSidebar({ onLogout }) {
   ];
 
   return (
-    <aside className="w-56 min-h-screen bg-white border-r border-[#E0E0E0] flex flex-col fixed left-0 top-0 z-40">
+    <aside
+      className={`  fixed top-0 left-0 z-40 h-full w-56 bg-white border-r border-[#E0E0E0]
+  transform transition-transform duration-300 -translate-x-full ${
+    sidebarOpen ? "translate-x-0" : "-translate-x-full"
+  } md:translate-x-0`}
+    >
+      <button
+        onClick={() => setSidebarOpen(false)}
+        className="md:hidden absolute top-4 right-4"
+      >
+        ✕
+      </button>
       {/* Logo */}
       <div className="px-4 pt-5 pb-4 border-b border-[#F0F0F0] flex items-center gap-2.5">
         <div className="w-9 h-9 bg-[#1565C0] rounded-[8px] flex items-center justify-center flex-shrink-0">
@@ -250,7 +262,7 @@ function NotificationRow({
   disabled,
 }) {
   return (
-    <div className="flex items-center gap-4 py-4 border-b border-[#F5F5F5] last:border-b-0">
+    <div className=" flex items-start sm:items-center gap-4  py-4 border-b border-[#F5F5F5] last:border-b-0">
       <div
         className="w-10 h-10 rounded-[8px] flex items-center justify-center flex-shrink-0"
         style={{ backgroundColor: iconBg }}
@@ -286,6 +298,7 @@ const DAYS = [
 
 // ── Main Page ──────────────────────────────────────────────────────
 export default function AdminSettings() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -425,12 +438,25 @@ export default function AdminSettings() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] flex">
-      <AdminSidebar onLogout={handleLogout} />
+      <AdminSidebar
+        onLogout={handleLogout}
+        sidebarOpen={sidebarOpen}
+        setSidebarOpen={setSidebarOpen}
+      />
 
-      <div className="flex-1 ml-56 flex flex-col min-h-screen">
+      <div className="flex-1 md:ml-56 flex flex-col min-h-screen">
         {/* Header */}
-        <header className="bg-white border-b border-[#E0E0E0] px-6 py-3 flex items-center gap-4 sticky top-0 z-30">
-          <div className="relative flex-1 max-w-md">
+        <header className="bg-white border-b border-[#E0E0E0] px-4 md:px-6 py-3 flex items-center gap-3 md:gap-4 sticky top-0 z-30">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="md:hidden p-2"
+          >
+            ☰
+          </button>
+          {sidebarOpen && (
+            <div className="fixed inset-0 bg-black/40 z-40 md:hidden" />
+          )}
+          <div className="relative flex-1 max-w-full md:max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#BDBDBD]" />
             <input
               placeholder="Search settings..."
@@ -459,7 +485,7 @@ export default function AdminSettings() {
           </div>
         </header>
 
-        <div className="flex-1 p-6 pb-24">
+        <div className="flex-1 p-4 md:p-6 pb-24">
           {/* Page heading */}
           <div className="mb-6">
             <h1 className="text-2xl font-black text-[#212121]">
@@ -472,7 +498,7 @@ export default function AdminSettings() {
           </div>
 
           {/* Tabs */}
-          <div className="flex gap-0 border-b border-[#E0E0E0] mb-6">
+          <div className="flex overflow-x-auto border-b border-[#E0E0E0] mb-6">
             {TABS.map((tab) => (
               <button
                 key={tab.id}
@@ -593,7 +619,7 @@ export default function AdminSettings() {
                 <SectionHeader title="Working Hours" icon={Clock} />
 
                 {/* Open / Close time */}
-                <div className="grid grid-cols-2 gap-4 mb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                   <div>
                     <FieldLabel>Open Time</FieldLabel>
                     <input
@@ -793,11 +819,19 @@ export default function AdminSettings() {
         </div>
 
         {/* ── Sticky bottom bar ── */}
-        <div className="fixed bottom-0 left-56 right-0 bg-white border-t border-[#E0E0E0] px-6 py-4 flex items-center justify-end gap-3 z-30">
+        <div
+          className="
+  fixed bottom-0 left-0 md:left-56 right-0
+  px-4 md:px-6 py-3 md:py-4
+  flex flex-col sm:flex-row gap-2 sm:gap-3
+  items-stretch sm:items-center sm:justify-end
+  bg-white border-t border-[#E0E0E0] z-30
+"
+        >
           <button
             onClick={handleDiscard}
             disabled={!isDirty || saving}
-            className="h-10 px-5 bg-[#F5F5F5] hover:bg-[#EEEEEE] disabled:opacity-40 text-sm font-semibold text-[#616161] rounded-[6px] transition"
+            className="w-full sm:w-auto h-10 px-5 bg-[#F5F5F5] hover:bg-[#EEEEEE] disabled:opacity-40 text-sm font-semibold text-[#616161] rounded-[6px] transition"
           >
             Discard Changes
           </button>

@@ -56,14 +56,17 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] flex flex-col items-center justify-center px-4 py-10">
+    <div className="min-h-screen bg-[#F5F5F5] flex flex-col justify-center  sm:justify-center px-4 py-6 sm:py-10 overflow-x-hidden">
       {/* Logo + Title */}
-      <div className="flex flex-col items-center mb-6">
+      <div className="flex flex-col items-center mb-5 sm:mb-6">
         <Link
           to="/"
-          className="w-16 h-16 bg-[#E3F2FD] rounded-2xl flex items-center justify-center mb-4 shadow-sm"
+          className="w-14 h-14 sm:w-16 sm:h-16 bg-[#E3F2FD] rounded-2xl flex items-center justify-center mb-4 shadow-sm"
         >
-          <Dumbbell className="w-8 h-8 text-[#1565C0]" strokeWidth={2.5} />
+          <Dumbbell
+            className="w-7 h-7 sm:w-8 sm:h-8 text-[#1565C0]"
+            strokeWidth={2.5}
+          />
         </Link>
         <h1 className="text-2xl font-black italic tracking-tight text-[#1565C0] uppercase">
           FitZone Gym
@@ -75,7 +78,7 @@ export default function Login() {
 
       {/* Error Banner */}
       {serverError && (
-        <div className="w-full max-w-sm mb-4 bg-[#FFEBEE] border border-[#EF9A9A] rounded-lg p-4 flex gap-3">
+        <div className="w-full m-auto max-w-sm mb-4 bg-[#FFEBEE] border border-[#EF9A9A] rounded-lg p-3 sm:p-4 flex gap-3">
           <AlertCircle className="w-5 h-5 text-[#C62828] flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-semibold text-[#C62828]">Login Failed</p>
@@ -85,11 +88,11 @@ export default function Login() {
       )}
 
       {/* Card */}
-      <div className="w-full max-w-sm bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6">
+      <div className="w-full max-w-sm bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-4 sm:p-6 m-auto ">
         <form
           onSubmit={handleSubmit(onSubmit)}
           noValidate
-          className="space-y-5"
+          className="space-y-4 sm:space-y-5"
         >
           {/* Email */}
           <div>
@@ -101,7 +104,7 @@ export default function Login() {
               type="email"
               placeholder="name@domain.com"
               autoComplete="email"
-              className={`w-full h-11 px-3 rounded-[4px] border text-sm text-[#212121] placeholder-[#BDBDBD] bg-[#FAFAFA] outline-none transition focus:border-[#1565C0] focus:bg-white focus:ring-2 focus:ring-[#E3F2FD] ${
+              className={`w-full h-11 sm:h-11 px-3 rounded-[4px] border text-sm text-[#212121] placeholder-[#BDBDBD] bg-[#FAFAFA] outline-none transition focus:border-[#1565C0] focus:bg-white focus:ring-2 focus:ring-[#E3F2FD] ${
                 errors.email ? "border-[#C62828]" : "border-[#E0E0E0]"
               }`}
             />
@@ -131,14 +134,14 @@ export default function Login() {
                 type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
                 autoComplete="current-password"
-                className={`w-full h-11 px-3 pr-10 rounded-[4px] border text-sm text-[#212121] placeholder-[#BDBDBD] bg-[#FAFAFA] outline-none transition focus:border-[#1565C0] focus:bg-white focus:ring-2 focus:ring-[#E3F2FD] ${
+                className={`w-full h-11 sm:h-11 px-3 pr-10 rounded-[4px] border text-sm text-[#212121] placeholder-[#BDBDBD] bg-[#FAFAFA] outline-none transition focus:border-[#1565C0] focus:bg-white focus:ring-2 focus:ring-[#E3F2FD] ${
                   errors.password ? "border-[#C62828]" : "border-[#E0E0E0]"
                 }`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((p) => !p)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9E9E9E] hover:text-[#616161] transition"
+                className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 text-[#9E9E9E] hover:text-[#616161] transition"
                 tabIndex={-1}
               >
                 {showPassword ? (
@@ -159,7 +162,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full h-11 bg-[#1565C0] hover:bg-[#1152a3] disabled:opacity-70 text-white text-sm font-semibold rounded-[6px] flex items-center justify-center gap-2 transition"
+            className="w-full h-11 sm:h-11 bg-[#1565C0] hover:bg-[#1152a3] disabled:opacity-70 text-white text-sm font-semibold rounded-[6px] flex items-center justify-center gap-2 transition"
           >
             {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
             Login
@@ -167,7 +170,7 @@ export default function Login() {
         </form>
 
         {/* Divider */}
-        <div className="flex items-center gap-3 my-5">
+        <div className="flex items-center gap-3  my-4 sm:my-5">
           <div className="flex-1 h-px bg-[#E0E0E0]" />
           <span className="text-xs text-[#9E9E9E] font-medium">OR</span>
           <div className="flex-1 h-px bg-[#E0E0E0]" />
@@ -186,12 +189,15 @@ export default function Login() {
       </div>
 
       {/* Security Icons */}
-      <div className="flex items-center gap-6 mt-8">
+      <div className="flex items-center m-auto gap-4 sm:gap-6 mt-6 sm:mt-8">
         <Shield className="w-6 h-6 text-[#BDBDBD]" />
         <ShieldCheck className="w-6 h-6 text-[#BDBDBD]" />
         <Lock className="w-6 h-6 text-[#BDBDBD]" />
       </div>
-      <Link to="/" className="p-6 ">
+      <Link
+        to="/"
+        className="m-auto mt-4 px-4 py-2 text-sm text-[#616161] hover:text-[#212121] transition"
+      >
         ◀ Back
       </Link>
     </div>

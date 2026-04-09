@@ -66,19 +66,10 @@ export default function ResetPassword() {
         >
           FitZone Gym
         </Link>
-        <div className="hidden md:flex items-center gap-8 text-sm text-[#616161] font-medium mr-8">
-          <span className="hover:text-[#212121] cursor-pointer transition">
-            Classes
-          </span>
-          <span className="hover:text-[#212121] cursor-pointer transition">
-            Memberships
-          </span>
-          <span className="hover:text-[#212121] cursor-pointer transition">
-            Locations
-          </span>
-          <span className="hover:text-[#212121] cursor-pointer transition">
-            Schedule
-          </span>
+        <div className=" flex   gap-3 md:hidden items-center text-sm text-[#616161] font-medium mr-8">
+          <Link to="/login" className="text-xs font-medium text-[#212121]">
+            Login
+          </Link>
         </div>
         <div className="flex items-center gap-3">
           <Link
@@ -97,14 +88,14 @@ export default function ResetPassword() {
       </nav>
 
       {/* Main */}
-      <div className="flex-1 flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-8 sm:py-12 relative overflow-hidden">
         {/* Watermark */}
         <div
           className="absolute bottom-0 left-0 right-0 flex items-end justify-center pointer-events-none select-none overflow-hidden"
           style={{ height: "220px" }}
         >
           <span
-            className="text-[120px] md:text-[160px] font-black italic tracking-tighter leading-none"
+            className="  text-[80px] sm:text-[120px] md:text-[160px] font-black italic tracking-tighter leading-none"
             style={{ color: "rgba(21, 101, 192, 0.06)" }}
           >
             FITZONE
@@ -112,7 +103,7 @@ export default function ResetPassword() {
         </div>
 
         {/* Card */}
-        <div className="w-full max-w-md bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] px-8 py-8 relative z-10">
+        <div className="w-full max-w-md bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] px-5 py-6 sm:px-8 sm:py-8  relative z-10">
           {/* Icon */}
           <div className="flex justify-center mb-5">
             <div className="w-16 h-16 bg-[#E3F2FD] rounded-2xl flex items-center justify-center">
@@ -137,7 +128,7 @@ export default function ResetPassword() {
           <form
             onSubmit={handleSubmit(onSubmit)}
             noValidate
-            className="space-y-5"
+            className="space-y-4 sm:space-y-5"
           >
             {/* New Password */}
             <div>
@@ -223,7 +214,7 @@ export default function ResetPassword() {
             <button
               type="submit"
               disabled={isPending}
-              className="w-full h-12 bg-[#1565C0] hover:bg-[#1152a3] disabled:opacity-70 text-white text-sm font-semibold rounded-[6px] flex items-center justify-center gap-2 transition"
+              className="w-full h-11 sm:h-12  bg-[#1565C0] hover:bg-[#1152a3] disabled:opacity-70 text-white text-sm font-semibold rounded-[6px] flex items-center justify-center gap-2 transition"
             >
               {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               Update Password
