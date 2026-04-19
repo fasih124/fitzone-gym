@@ -1,20 +1,18 @@
 ---
-
 # 🚀 FitZone Booking & Management System
 
 A full-stack, production-style booking and management system designed for service-based businesses such as gyms, salons, clinics, and consultants.
 
 This project demonstrates my ability to design and build scalable systems with real-world architecture, role-based access control, and clean frontend/backend separation.
-
 ---
 
 ## 📌 Overview
 
 FitZone is a complete appointment booking platform with three roles:
 
-* **Customer** → Browse staff, book appointments, manage bookings
-* **Staff** → Manage schedule, availability, and sessions
-* **Admin** → Analytics, staff management, customer insights, system control
+- **Customer** → Browse staff, book appointments, manage bookings
+- **Staff** → Manage schedule, availability, and sessions
+- **Admin** → Analytics, staff management, customer insights, system control
 
 The system is built with a **production mindset**, not as a basic CRUD demo.
 
@@ -24,17 +22,17 @@ The system is built with a **production mindset**, not as a basic CRUD demo.
 
 Most small businesses struggle with:
 
-* Manual booking (WhatsApp / calls)
-* Double bookings & scheduling conflicts
-* No visibility into business performance
-* Poor customer experience
+- Manual booking (WhatsApp / calls)
+- Double bookings & scheduling conflicts
+- No visibility into business performance
+- Poor customer experience
 
 This system solves all of that with:
 
-* Real-time slot-based booking
-* Role-based dashboards
-* Business analytics
-* Scalable backend API
+- Real-time slot-based booking
+- Role-based dashboards
+- Business analytics
+- Scalable backend API
 
 ---
 
@@ -42,25 +40,25 @@ This system solves all of that with:
 
 ### Backend
 
-* Node.js
-* Express.js
-* MongoDB
-* JWT Authentication
+- Node.js
+- Express.js
+- MongoDB
+- JWT Authentication
 
 ### Frontend
 
-* React 18 + Vite
-* Tailwind CSS (custom design system)
-* Zustand (auth state)
-* TanStack React Query (server state)
-* Axios (interceptors + auth handling)
-* React Router v6
+- React 18 + Vite
+- Tailwind CSS (custom design system)
+- Zustand (auth state)
+- TanStack React Query (server state)
+- Axios (interceptors + auth handling)
+- React Router v6
 
 ### Other Tools
 
-* Recharts (analytics dashboards)
-* React Hook Form + Zod (validation)
-* Date-fns (date handling)
+- Recharts (analytics dashboards)
+- React Hook Form + Zod (validation)
+- Date-fns (date handling)
 
 ---
 
@@ -68,19 +66,19 @@ This system solves all of that with:
 
 ### 🔐 Authentication & Security
 
-* JWT-based authentication
-* Role-based route protection (Customer / Staff / Admin)
-* Persistent sessions with auto re-authentication
-* Axios interceptors for secure API calls
+- JWT-based authentication
+- Role-based route protection (Customer / Staff / Admin)
+- Persistent sessions with auto re-authentication
+- Axios interceptors for secure API calls
 
 ---
 
 ### 📅 Smart Booking System
 
-* Dynamic slot generation based on staff availability
-* Conflict prevention (no double booking)
-* Booking cancellation with rules
-* Real-time availability handling
+- Dynamic slot generation based on staff availability
+- Conflict prevention (no double booking)
+- Booking cancellation with rules
+- Real-time availability handling
 
 ---
 
@@ -88,33 +86,33 @@ This system solves all of that with:
 
 #### Customer
 
-* Book appointments
-* View upcoming & past sessions
-* Cancel bookings
-* Profile management
+- Book appointments
+- View upcoming & past sessions
+- Cancel bookings
+- Profile management
 
 #### Staff
 
-* Daily schedule view
-* Weekly calendar
-* Availability management
-* Mark sessions complete / no-show
+- Daily schedule view
+- Weekly calendar
+- Availability management
+- Mark sessions complete / no-show
 
 #### Admin
 
-* Full booking management
-* Staff management
-* Customer insights
-* Business analytics dashboard
+- Full booking management
+- Staff management
+- Customer insights
+- Business analytics dashboard
 
 ---
 
 ### 📊 Analytics (Admin)
 
-* Appointments trends
-* Peak booking hours
-* Staff performance tracking
-* Revenue insights
+- Appointments trends
+- Peak booking hours
+- Staff performance tracking
+- Revenue insights
 
 ---
 
@@ -122,11 +120,11 @@ This system solves all of that with:
 
 This project follows **clean frontend architecture principles**:
 
-* **Zustand → only auth state**
-* **React Query → all server data**
-* **API layer abstraction (`api/*.api.js`)**
-* **Reusable UI components**
-* **Strict folder structure**
+- **Zustand → only auth state**
+- **React Query → all server data**
+- **API layer abstraction (`api/*.api.js`)**
+- **Reusable UI components**
+- **Strict folder structure**
 
 ```bash
 client/src/
@@ -142,10 +140,10 @@ client/src/
 
 ## 🔄 API Design
 
-* RESTful API with clear separation of concerns
-* Role-based endpoint protection
-* Consistent response structure
-* Pagination, filtering, and analytics endpoints
+- RESTful API with clear separation of concerns
+- Role-based endpoint protection
+- Consistent response structure
+- Pagination, filtering, and analytics endpoints
 
 Example:
 
@@ -200,12 +198,17 @@ VITE_API_URL=http://localhost:5000/api
 
 ## 📸 Screenshots / UI
 
-> (Add screenshots here — this is critical for freelance conversion)
-
-* Home page
-* Booking flow
-* Dashboard (customer / staff / admin)
-* Analytics
+  <table >
+  <tr>
+  <th>Home page</th>  <th>Booking page</th><th>Appointments page</th><th>Analytics page</th>
+  </tr>
+   <tr>
+  </tr>
+  <td>    <img  src="./photos/01.png" /> </td>
+  <td>  <img  src="./photos/02.png" /></td>
+  <td> <img src="./photos/05.png" /></td>
+  <td> <img src="./photos/06.png" /></td>
+  </table>
 
 ---
 
@@ -213,10 +216,10 @@ VITE_API_URL=http://localhost:5000/api
 
 This is not just a demo — it demonstrates:
 
-* Real-world system design
-* Scalable architecture decisions
-* Clean code organization
-* Production-ready thinking
+- Real-world system design
+- Scalable architecture decisions
+- Clean code organization
+- Production-ready thinking
 
 ---
 
@@ -224,10 +227,10 @@ This is not just a demo — it demonstrates:
 
 If you're looking for:
 
-* Booking systems
-* SaaS products
-* Admin dashboards
-* Full-stack applications
+- Booking systems
+- SaaS products
+- Admin dashboards
+- Full-stack applications
 
 Feel free to reach out via My [Github Profile](https://github.com/fasih124).
 
@@ -235,8 +238,8 @@ Feel free to reach out via My [Github Profile](https://github.com/fasih124).
 
 #### ⚠️ Notes
 
-* This is a demo project (not deployed for production use)
-* Backend API is locally hosted
-* Designed as a proof-of-work for freelance clients
+- This is a demo project (not deployed for production use)
+- Backend API is locally hosted
+- Designed as a proof-of-work for freelance clients
 
 ---
