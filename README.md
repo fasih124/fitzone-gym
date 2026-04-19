@@ -6,9 +6,9 @@ A full-stack, production-style booking and management system designed for servic
 
 This project demonstrates my ability to design and build scalable systems with real-world architecture, role-based access control, and clean frontend/backend separation.
 
-> ⚠️ Note Use the Demo account Credentail (mention in Demo Accounts Section ) to login and don't change the Password so other can view it
+> ⚠️ Note Use the Demo account Credentials (mention in Demo Accounts Section ) to login and Please do not modify the demo account credentials
 
-Live Experiance: [Live Project Demo](https://fitzone-gym-ten.vercel.app/) 
+Live Experience: [Live Project Demo](https://fitzone-gym-ten.vercel.app/) 
 
 ---
 
