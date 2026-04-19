@@ -1,9 +1,15 @@
----
+ ---
+
 # 🚀 FitZone Booking & Management System
 
 A full-stack, production-style booking and management system designed for service-based businesses such as gyms, salons, clinics, and consultants.
 
 This project demonstrates my ability to design and build scalable systems with real-world architecture, role-based access control, and clean frontend/backend separation.
+
+> ⚠️ Note Use the Demo account Credentail (mention in Demo Accounts Section ) to login and don't change the Password so other can view it
+
+Live Experiance: [Live Project Demo](https://fitzone-gym-ten.vercel.app/) 
+
 ---
 
 ## 📌 Overview
